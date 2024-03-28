@@ -71,4 +71,6 @@ Which will render like this:
 
 In *microseconds*.
 
+This not only works on one Text Displayable at a time, but (by default) works on every valid Text Displayable in a `.rpy` with high speed and precision too.
+
 To learn how to use `line_brkr.py`, consult the [User Guide](https://github.com/dkillinger/renpy-line-brkr/wiki/User-Guide) in the wiki.
