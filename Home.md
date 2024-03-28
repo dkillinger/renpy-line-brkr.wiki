@@ -1,5 +1,3 @@
-# Home
-
 Welcome to the renpy-line-brkr wiki! A command-line program which adds newline characters to your Text Displayables in your Ren'Py files.
 
 ## Introduction
