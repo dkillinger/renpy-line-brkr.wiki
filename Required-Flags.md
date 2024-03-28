@@ -20,7 +20,7 @@ To learn more about file paths, read this [article here](https://www.codecademy.
 
 The second essential flag you need to use to get `line_brkr.py` to run is one of the possible write flags. There are two to chose from, the `-w`/`--write-file`  or the `-o`/`--overwrite-file`. 
 
-To use the `-w` or `--write-file` flag properly, the argument provided must be a valid file/path, the file must have read access, and the file must be a `.rpy` file.
+To use the `-w` or `--write-file` flag properly, the argument provided must be a valid file/path, the file must have write access (if it already exists), and the file must be a `.rpy` file.
 
 For example, writing this command:
 ```
@@ -32,8 +32,9 @@ Furthermore, writing this command:
 ```
 python line_brkr.py -r script.rpy -w somedirectory\new_script.rpy
 ```
-Tells `line_brkr.py` to write to the file `new_script.rpy` file within the directory `somedirectory`.
+Tells `line_brkr.py` to write to the file `new_script.rpy` file within the directory `somedirectory` (if it already exists. If not, it will create the directory `somedirectory`).
 
-To use the `-o` or `--overwrite-file` flag properly, whatever argument provided must be a valid file/path, the file must have read access, and the file must be a `.rpy` file.
+To use the `-o` or `--overwrite-file` flag properly, whatever argument provided to the *READ FILE* must be a valid file/path, the file must have write access, and the file must be a `.rpy` file.
+
 
 To learn more about file paths, read this [article here](https://www.codecademy.com/resources/docs/general/file-paths).
