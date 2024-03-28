@@ -51,7 +51,7 @@ Introducing `line_brkr.py` a python program which uses a command-line interface 
 
 For example, instead of inserting the newlines manually, you can enter this command (assuming `line_brkr.py` is in the same directory as your Ren'Py Project)
 ```
-python line_brkr.py -r script.rpy -o -t 30
+python line_brkr.py -r script.rpy -o -l 30
 ```
 To turn this old example:
 ```
