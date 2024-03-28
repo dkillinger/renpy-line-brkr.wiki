@@ -14,7 +14,7 @@ In your `script.rpy` file will render the Say Statement like this:
 
 ![Text-Displayable-0](https://github.com/dkillinger/renpy-line-brkr/assets/123040849/278624ce-ee69-4d40-b0b0-b53b77816f9e)
 
-This isn't inherently problematic, but for developers who desire more freedom when it comes to positioning text on the screen their only native option is Text Displayables. Ren'Py [Text Displayables](https://www.renpy.org/doc/html/text.html#text-displayables) empower developers to position text anywhere on screen, but at the cost of developer flexibility. Unlike other common forms of Ren'Py [Text](https://www.renpy.org/doc/html/text.html), Text Displayables are treated as *images* instead of character data. As a result, Text Displayables have the possibility of rendering text off-screen if they're not positioned correctly.
+This isn't inherently problematic, but for developers who desire more freedom (when it comes to positioning text on the screen) they have one native option provided by Ren'Py. Ren'Py [Text Displayables](https://www.renpy.org/doc/html/text.html#text-displayables) empower developers to position text anywhere on screen, but at the cost of developer flexibility. Unlike other common forms of Ren'Py [Text](https://www.renpy.org/doc/html/text.html), Text Displayables are treated as *images* instead of character data. As a result, Text Displayables have the possibility of rendering text off-screen if they're not positioned correctly.
 
 For example, Ren'Py will center and break text within a Text Displayable as if it were centered on screen, so the following Text Displayable (including the *pause* keyword):
 ```
@@ -35,7 +35,7 @@ Will render the Text Displayable off-screen like this:
 
 ![Text-Displayable-2](https://github.com/dkillinger/renpy-line-brkr/assets/123040849/bf512e66-c5b6-42cd-8f4b-2b94d55f7b21)
 
-The only way a developer can resolve this while retaining the same position is by manually inserting Ren'Py newline characters (\n) within the text itself. Thus, to get the previous example to fully render on screen, you'd need to break the lines like this:
+The only way a developer can resolve this (while retaining the same position) is by manually inserting Ren'Py newline characters (\n) within the text. Thus, to get the previous example to fully render on screen, you could break the lines like this:
 ```
 show text "Lorem ipsum dolor sit amet, consectetur adipiscing elit,\n sed do eiusmod tempor incididunt ut\n labore et dolore magna aliqua. Ut enim ad minim veniam, quis\n nostrud exercitation ullamco laboris nisi\n ut aliquip ex ea commodo consequat. Duis aute irure dolor\n in reprehenderit in voluptate velit esse cillum dolore eu\n fugiat nulla pariatur. Excepteur sint occaecat\n cupidatat non proident, sunt in culpa qui officia\n deserunt mollit anim id est laborum.":
     pos(0.25,0.5)
@@ -45,7 +45,7 @@ So Ren'Py will render the Text Displayable like this:
 
 ![Text-Displayable-3](https://github.com/dkillinger/renpy-line-brkr/assets/123040849/12784ee7-a1e2-4946-89c1-f6158ecb193f)
 
-While doing one Text Displayable is perfectly feasible, if a developer wanted to present their visual novel in a more dynamic style (like a comic book or mangaka for example) they're worflow is reptitive to say the least. Not to mention that if a developer wanted to break the lines in a consistent way (say break the line if the line reaches 30 characters), they'd have to spend the time counting characters to attain this desired uniformity. Nonetheless, micromanaging the line breaks in potentially tens to hundreds of Ren'Py Text Displayables in one visual novel is oppressively tedious... but not anymore!
+While doing one Text Displayable is perfectly feasible, if a developer wanted to present their visual novel in a more dynamic style (like a comic book or mangaka for example) they're workflow is repetitive to say the least. Not to mention that if a developer wanted to break the lines in a consistent way (say break the line if the line reaches 30 characters), they'd have to spend the time counting characters to attain this desired uniformity. Nonetheless, micromanaging the line breaks in potentially one to hundreds of Ren'Py Text Displayables in one visual novel is very tedious... but not anymore!
 
 Introducing `line_brkr.py` a python program which uses a command-line interface to uniformly break your Ren'Py Text Displayables' lines to make them a easier to use!
 
