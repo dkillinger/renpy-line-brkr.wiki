@@ -6,4 +6,4 @@ If you do not know what a command line interface is, consider reading [this arti
 
 ## Use Warning
 
-`line_brkr.py` does not check for scripting errors. Therefore, to use this program effectively you must guarantee that the files you pass into `line_brkr.py` are errorless `.rpy` files.
+`line_brkr.py` does not check for or makes any attempt to remedy `.rpy` file scripting errors. Therefore, to use this program effectively you must guarantee that the files you pass into `line_brkr.py` are errorless `.rpy` files.
