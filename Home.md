@@ -71,4 +71,4 @@ Which will render like this:
 
 In *microseconds*.
 
-To learn how to use `line_brkr.py`, consult the [User Guide]() in the wiki.
+To learn how to use `line_brkr.py`, consult the [User Guide](https://github.com/dkillinger/renpy-line-brkr/wiki/User-Guide) in the wiki.
