@@ -39,7 +39,7 @@ python line_brkr.py -r script.rpy -w somedirectory\new_script.rpy
 Tells `line_brkr.py` to write to the file `new_script.rpy` file within the directory `somedirectory` (if it already exists. If not, it will create the directory `somedirectory`).
 
 ### `-o` or `--overwrite-file`
-To use the `-o` or `--overwrite-file` flag properly, whatever argument provided to the *READ FILE* must be a valid file/path, the file must have write access, and the file must be a `.rpy` file.
+To use the `-o` or `--overwrite-file` flag properly, whatever argument provided to the `-r` or `--read-file` flag must be a valid file/path, the file must have write access, and the file must be a `.rpy` file.
 
 For example, writing this command:
 ```
