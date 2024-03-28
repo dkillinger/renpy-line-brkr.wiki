@@ -15,8 +15,6 @@ python line_brkr.py -r somedirectory\script.rpy
 ```
 Tells `line_brkr.py` that there should be a `script.rpy` file within the directory `somedirectory` that `line-brkr.py` can read from.
 
-To learn more about file paths, read this [article here](https://www.codecademy.com/resources/docs/general/file-paths).
-
 <br>
 
 ## Write File Flags
