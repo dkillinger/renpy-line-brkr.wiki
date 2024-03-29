@@ -1,6 +1,6 @@
 ## BEHAVIOR CLARIFICATION
 
-Regardless of length, `line_brkr.py` will always remove any newlines within a Text Displayable before inserting new ones. Furthermore, `line_brkr.py` will trim any extra *unescaped* whitespace *wherever it exists* [because](https://www.renpy.org/doc/html/text.html#escape-characters) "Ren'Py script text collapses adjacent whitespace into a single space character," so any *unescaped* whitespace will be removed from the text since it is redundant. Look at the example under the [-t or --text-length](https://github.com/dkillinger/renpy-line-brkr/wiki/_new#-t-or---text-length) flag to see this behavior in action.
+Regardless of length, `line_brkr.py` will always remove any newlines within a Text Displayable before inserting new ones. Furthermore, `line_brkr.py` will trim any extra *unescaped* whitespace *wherever it exists* [because](https://www.renpy.org/doc/html/text.html#escape-characters) "Ren'Py script text collapses adjacent whitespace into a single space character," so any *unescaped* whitespace will be removed from the text since it is redundant. Look at the example under the [-t or --text-length](https://github.com/dkillinger/renpy-line-brkr/wiki/Optional-Flags#-t-or---text-length) flag to see this behavior in action.
 
 ## Character Length Flags
 ### `-t` or `--text-length`
