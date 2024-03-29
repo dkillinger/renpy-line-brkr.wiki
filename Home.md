@@ -51,7 +51,7 @@ Introducing `line_brkr.py` a python program which uses a command-line interface 
 
 For example, instead of inserting the newlines manually, you can enter this command (assuming `line_brkr.py` is in the same directory as your Ren'Py Project)
 ```
-python line_brkr.py -r script.rpy -o -l 30
+python line_brkr.py -r script.rpy -o -t 30
 ```
 To turn this old example:
 ```
@@ -69,8 +69,6 @@ Which will render like this:
 
 ![Text-Displayable-4](https://github.com/dkillinger/renpy-line-brkr/assets/123040849/49bae1a6-f9be-4dc4-9cdf-5422f17a1e88)
 
-In *microseconds*.
-
-This not only works on one Text Displayable at a time, but (by default) works on every valid Text Displayable in a `.rpy` with high speed and precision too.
+Within *microseconds* even if there are hundreds of Text Displayables in `script.rpy`.
 
 To learn how to use `line_brkr.py`, consult the [User Guide](https://github.com/dkillinger/renpy-line-brkr/wiki/User-Guide) in the wiki.
