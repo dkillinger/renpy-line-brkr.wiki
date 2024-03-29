@@ -44,7 +44,7 @@ So Ren'Py will render the Text Displayable like this:
 
 ![Text-Displayable-3](https://github.com/dkillinger/renpy-line-brkr/assets/123040849/12784ee7-a1e2-4946-89c1-f6158ecb193f)
 
-While insertin line breaks in one Text Displayable is perfectly feasible, using many Text Displayables quickly becomes repetitive. Not only would developers have to micromanage each Text Displayable's line breaks, but if that developer wanted to break the lines in a consistent way (say break the line if the line reaches 30 characters) they'd have to spend even more time managing that too. Nonetheless, micromanaging the line breaks in potentially one to hundreds of Ren'Py Text Displayables in one visual novel is oppressively tedious... but not anymore!
+While inserting line breaks in one Text Displayable is perfectly feasible, using many Text Displayables quickly becomes repetitive. Not only would developers have to micromanage each Text Displayable's line breaks, but if that developer wanted to break the lines in a consistent way (say break the line if the line reaches 30 characters) they'd have to spend even more time managing that too. Nonetheless, micromanaging the line breaks in one to potentially hundreds of Ren'Py Text Displayables in one visual novel is oppressively tedious... but not anymore!
 
 Introducing `line_brkr.py` a python program which uses a command-line interface to uniformly break your Ren'Py Text Displayables' lines to make them a easier to use!
 
