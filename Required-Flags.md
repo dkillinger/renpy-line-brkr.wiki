@@ -8,7 +8,7 @@ This section requires that you understand the concept of *file paths*. If you're
 ### `-r` or `--read-file`
 *"file program will read from"*
 
-One essential flag you need to use to get `line_brkr.py` to run is the `-r` or `--read-file` which specifies which file `line_brkr.py` will read from. To use this flag properly, the argument provided must be a valid file/path, the file must have read access, and the file must be an `.rpy` file. If these requirements are met, the input of `line_brkr.py` will be read from the contents of the given read file.
+The `-r` or `--read-file` flag requires one argument. One essential flag you need to use to get `line_brkr.py` to run is the `-r` or `--read-file` which specifies which file `line_brkr.py` will read from. To use this flag properly, the argument provided must be a valid file/path, the file must have read access, and the file must be an `.rpy` file. If these requirements are met, the input of `line_brkr.py` will be read from the contents of the given read file.
 
 For example, writing this command:
 ```
@@ -31,7 +31,7 @@ The second essential flag you need to use to get `line_brkr.py` to run is one of
 ### `-w` or `--write-file`
 *"if not overwriting the read file, set file program will write to"*
 
-To use the `-w` or `--write-file` flag properly, the argument provided must be a valid file/path, the file must have write access (if it already exists), and the file must be an `.rpy` file. If these requirements are met, the output of `line_brkr.py` will be written to the given write file (or a new file if the write file does not exist).
+The `-w` or `--write-file` flag requires one argument. To use the `-w` or `--write-file` flag properly, the argument provided must be a valid file/path, the file must have write access (if it already exists), and the file must be an `.rpy` file. If these requirements are met, the output of `line_brkr.py` will be written to the given write file (or a new file if the write file does not exist).
 
 For example, writing this command:
 ```
@@ -48,7 +48,7 @@ Tells `line_brkr.py` to write to the file `new_script.rpy` file within the direc
 ### `-o` or `--overwrite-file`
 *"if not writing to a set file, overwrite read file with program output"*
 
-To use the `-o` or `--overwrite-file` flag properly, whatever argument provided to the `-r` or `--read-file` flag must be a valid file/path, the file must have write access, and the file must be an `.rpy` file. If these requirements are met, the contents of the read file will be overwritten by the output of `line_brkr.py`.
+The `-o` or `--overwrite-file` requires *no* arguments. To use the `-o` or `--overwrite-file` flag properly, whatever argument provided to the `-r` or `--read-file` flag must be a valid file/path, the file must have *write* access, and the file must be an `.rpy` file. If these requirements are met, the contents of the read file will be overwritten by the output of `line_brkr.py`.
 
 For example, writing this command:
 ```
