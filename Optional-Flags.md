@@ -56,6 +56,7 @@ Ren'Py [Text Tags](https://www.renpy.org/doc/html/text.html#styling-and-text-tag
 * [the `{rt}` and `{art}` tags](https://www.renpy.org/doc/html/text.html#text-tag-rt)
 * [the `{space}` tag](https://www.renpy.org/doc/html/text.html#text-tag-space)
 * [the `{vspace}` tag](https://www.renpy.org/doc/html/text.html#text-tag-vspace)
+
 Their special treatments are as follows. The `{alt}`, `{rt}`, and `{art}` tags are not only ignored, but any text they envelop is also ignored too when calculating the text length. The `{image}` tag is left ignored unless the [`-i` flag](https://github.com/dkillinger/renpy-line-brkr/wiki/Optional-Flags#-i-or---image-length) is used. The `{space}` tag is left ignored unless the [`-s` flag](https://github.com/dkillinger/renpy-line-brkr/wiki/Optional-Flags#-s-or---space-length) is used. Finally, the `{vspace}` is treated as an advanced newline, so it always remains unchanged but does reset the current text length count.
 
 <br>
