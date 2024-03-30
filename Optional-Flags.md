@@ -80,7 +80,7 @@ There are two types of values you can pass into `line_brkr.py` with the `-t` fla
     ```
     python line_brkr.py -r script.rpy -w newscript.rpy -t 10
     ```
-    Tells `line_brkr.py` to begin breaking lines when the line exceeds `20` characters Therefore, this Text Displayable:
+    Tells `line_brkr.py` to begin breaking lines when the line exceeds `10` characters Therefore, this Text Displayable:
     ```
     show text "Lorem ipsum\ndolor     sit \n amet"
     pause
