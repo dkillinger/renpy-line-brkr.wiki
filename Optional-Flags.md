@@ -10,12 +10,12 @@ python line_brkr.py -r script.rpy -w newscript.rpy
 ```
 Will run `line_brkr.py` in its default mode (since no optional flags are given), so this Text Displayable:
 ```
-show text "  Lorem ipsum\ndolor     sit \n amet"
+show text "  Lorem ipsum\ndolor  \    sit \n amet"
 pause
 ```
 Will look like this after a *default* run of `line_brkr.py`.
 ```
-show text "Lorem ipsum dolor sit amet"
+show text "Lorem ipsum dolor \ sit amet"
 pause
 ```
 *Note the absence of any newline characters (\n) and trimming of all whitespace.*
