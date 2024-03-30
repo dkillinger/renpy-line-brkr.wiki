@@ -1,4 +1,7 @@
 ## `line_brkr.py` Persistent Behaviors
+
+Before talking about what flags you can use, I recommend learning a few things about how `line_brkr.py` behaves when breaking lines. Please read the next few sections to understand how the program behaves.
+
 ### Resetting Newlines
 
 Regardless of length, `line_brkr.py` will always *replace* any newlines within a Text Displayable's text with whitespace before inserting new    newlines. Furthermore, `line_brkr.py` will trim any extra *unescaped* whitespace *wherever it exists* [because](https://www.renpy.org/doc/html/text.html#escape-characters) "Ren'Py script text collapses adjacent whitespace into a single space character," so any 
@@ -44,6 +47,16 @@ pause
 ```
 
 To avoid this behavior, I recommend setting the [text length](https://github.com/dkillinger/renpy-line-brkr/wiki/Optional-Flags/_edit#-t-or---text-length) to nothing less than `25` characters, but sometimes your Text Displayable may contain words longer than the max length so consider yourself warned.
+
+### Ignoring Text Tags
+
+Ren'Py [Text Tags](https://www.renpy.org/doc/html/text.html#styling-and-text-tags) allow a developer to stylize their text in many ways. Since most of these tags don't factor into the overall length of the line, they're often ignored when calculating the text length before breaking. However, there are some tags though that do require further analysis. These tags are:
+* [the `{alt}` tag](https://www.renpy.org/doc/html/text.html#text-tag-alt)
+* [the `{image}` tag](https://www.renpy.org/doc/html/text.html#text-tag-image)
+* [the `{rt}` and `{art}` tags](https://www.renpy.org/doc/html/text.html#text-tag-rt)
+* [the `{space}` tag](https://www.renpy.org/doc/html/text.html#text-tag-space)
+* [the `{vspace}` tag](https://www.renpy.org/doc/html/text.html#text-tag-vspace)
+Their special treatments are as follows. The `{alt}`, `{rt}`, and `{art}` tags are not only ignored, but any text they envelop is also ignored too when calculating the text length. The `{image}` tag is left ignored unless the [`-i` flag]() is used. The `{space}` tag is left ignored unless the [`-s` flag]() is used. Finally, the `{vspace}` is treated as an advanced newline, so it always remains unchanged but does reset the current text length count.
 
 <br>
 
