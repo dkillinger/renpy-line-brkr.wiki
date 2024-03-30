@@ -1,21 +1,57 @@
-## `line_brkr.py` Persistent Behavior
+## `line_brkr.py` Persistent Behaviors
+### Resetting Newlines
 
-Regardless of length, `line_brkr.py` will always *replace* any newlines within a Text Displayable's text with whitespace before inserting new newlines. Furthermore, `line_brkr.py` will trim any extra *unescaped* whitespace *wherever it exists* [because](https://www.renpy.org/doc/html/text.html#escape-characters) "Ren'Py script text collapses adjacent whitespace into a single space character," so any *unescaped* whitespace will be removed from the text since it is redundant.
+Regardless of length, `line_brkr.py` will always *replace* any newlines within a Text Displayable's text with whitespace before inserting new     
+newlines. Furthermore, `line_brkr.py` will trim any extra *unescaped* whitespace *wherever it exists* [because](https://www.renpy.org/doc/html/text.html#escape-characters) "Ren'Py script text collapses adjacent whitespace into a single space character," so any 
+*unescaped* whitespace will be removed from the text since it is redundant.
 
-For example, writing this command:
-```
-python line_brkr.py -r script.rpy -w newscript.rpy
-```
-Will run `line_brkr.py` in its default mode (since no optional flags are given), so this Text Displayable:
-```
-show text "  Lorem ipsum\ndolor     sit \n amet"
-pause
-```
-Will look like this after a *default* run of `line_brkr.py`.
-```
-show text "Lorem ipsum dolor sit amet"
-pause
-```
+    For example, entering this command:
+
+    ```
+    python line_brkr.py -r script.rpy -w newscript.rpy
+    ```
+
+    Will run `line_brkr.py` in its default mode (since no optional flags are given), so this Text Displayable:
+
+    ```
+    show text "  Lorem ipsum\ndolor     sit \n amet"
+    pause
+    ```
+
+    Will look like this after a *default* run of `line_brkr.py`.
+
+    ```
+    show text "Lorem ipsum dolor sit amet"
+    pause
+    ```
+
+    Note the absence of any newline characters (\n) and trimming of all whitespace. 
+
+### Greedy Word Splitting
+
+`line_brkr.py` will greedily keep your words within your Text Displayable text together if and only if the length of the word doesn't exceed the max length of the text before inserting a line break. In the case that a word exceeds the max text length, it will split the word by newlines as little as possible. 
+
+    For example, entering this command:
+    ```
+    python line_brkr.py -r script.rpy -w newscript.rpy -t 2
+    ```
+    Will run `line_brkr.py` with a max text length of `2` character before inserting a newline. So Text Displayable:
+    ```
+    show text "Lorem ipsum dolor sit amet"
+    pause
+    ```
+    Will look like this after *this* run of `line_brkr.py`:
+    ```
+    show text "Lo\nre\nm\nip\nsu\nm\ndo\nlo\nr\nsi\nt\nam\net"
+    pause
+    ```
+    Consequently, doing a *default* run of `line_brkr.py` will turn that Text Displayable into this:
+    ```
+    show text "Lo re m ip su m do lo r si t am et"
+    pause
+    ```
+
+To avoid this behavior, I recommend setting the [text length](https://github.com/dkillinger/renpy-line-brkr/wiki/Optional-Flags/_edit#-t-or---text-length) to nothing less than `25` characters, but sometimes your Text Displayable may contain words longer than the max length so consider yourself warned.
 
 <br>
 
@@ -34,7 +70,7 @@ There are two types of values you can pass into `line_brkr.py` with the `-t` fla
 
 * `n` (where `n` > `0`): passing in `n` with the `-t` flag tells `line_brkr.py` that a newline will be inserted into the Text Displayable text when the text length exceeds `n` characters.
 
-    For example, writing this command:
+    For example, entering this command:
     ```
     python line_brkr.py -r script.rpy -w newscript.rpy -t 10
     ```
@@ -58,7 +94,7 @@ There are three types of values you can pass into `line_brkr.py` with the `-d` f
 
 * `-1`: passing in `-1` with the `-d` flag tells `line_brkr.py` that the Text Displayable data has the same length as the max text length. In other words, every block of interpolated data that `line_brkr.py` handles will be isolated on its own line.
 
-    For example, writing this command:
+    For example, entering this command:
     ```
     python line_brkr.py -r script.rpy -w newscript.rpy -t 50 -d -1
     ```
@@ -78,7 +114,7 @@ There are three types of values you can pass into `line_brkr.py` with the `-d` f
 
 * `0` (DEFAULT VALUE): passing in `0` with the `-d` flag tells `line_brkr.py` that the Text Displayable data has no length. This means that every block of interpolated data that `line_brkr.py` handles will have a length of 0.
 
-    For example, writing this command:
+    For example, entering this command:
     ```
     python line_brkr.py -r script.rpy -w newscript.rpy -t 25
     ```
@@ -98,7 +134,7 @@ There are three types of values you can pass into `line_brkr.py` with the `-d` f
 
 * `n` (where `n` > `0.0`): passing in `n` with the `-d` flag tells `line_brkr.py` that the Text Displayable data is `n` characters long.
 
-    For example, writing this command:
+    For example, entering this command:
     ```
     python line_brkr.py -r script.rpy -w newscript.rpy -t 25 -d 10
     ```
@@ -118,11 +154,11 @@ There are three types of values you can pass into `line_brkr.py` with the `-d` f
     Do note that (where `m = text length` and `n = data length`) when `n` < `m` then the data will be surrounded by other text if possible, else if `n` > 
     `m` then all interpolated data will be isolated to its own line. 
 
-    In other words, writing this command:
+    In other words, entering this command:
     ```
     python line_brkr.py -r script.rpy -w newscript.rpy -t 25 -d 500
     ```
-    Is effectively the same as writing this command:
+    Is effectively the same as entering this command:
     ```
     python line_brkr.py -r script.rpy -w newscript.rpy -t 25 -d -1
     ```
@@ -134,7 +170,7 @@ The `-i` or `--image-length` flag requires one argument; a floating-point/decima
 
 * `-1`: passing in `-1` with the `-i` flag tells `line_brkr.py` that all Text Displayable image tags have the same length as the max text length. In other words, every image tag that `line_brkr.py` handles will be isolated on its own line.
 
-    For example, writing this command:
+    For example, entering this command:
     ```
     python line_brkr.py -r script.rpy -w newscript.rpy -t 50 -i -1
     ```
@@ -152,7 +188,7 @@ The `-i` or `--image-length` flag requires one argument; a floating-point/decima
 
 * `0` (DEFAULT VALUE): passing in `0` with the `-d` flag tells `line_brkr.py` that the Text Displayable image has no length. This means that every image tag that `line_brkr.py` handles will have a length of 0.
 
-    For example, writing this command:
+    For example, entering this command:
     ```
     python line_brkr.py -r script.rpy -w newscript.rpy -t 25
     ```
@@ -170,7 +206,7 @@ The `-i` or `--image-length` flag requires one argument; a floating-point/decima
 
 * `n` (where `n` > `0.0`): passing in `n` with the `-d` flag tells `line_brkr.py` that the Text Displayable image tag is `n` characters long.
 
-    For example, writing this command:
+    For example, entering this command:
     ```
     python line_brkr.py -r script.rpy -w newscript.rpy -t 25 -i 10
     ```
@@ -188,11 +224,11 @@ The `-i` or `--image-length` flag requires one argument; a floating-point/decima
     Do note that (where `m = text length` and `n = image length`) when `n` < `m` then the image tag will be surrounded by other text if possible, else if 
     `n` > `m` then all interpolated data will be isolated to its own line. 
 
-    In other words, writing this command:
+    In other words, entering this command:
     ```
     python line_brkr.py -r script.rpy -w newscript.rpy -t 25 -i 500
     ```
-    Is effectively the same as writing this command:
+    Is effectively the same as entering this command:
     ```
     python line_brkr.py -r script.rpy -w newscript.rpy -t 25 -i -1
     ```
