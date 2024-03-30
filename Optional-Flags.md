@@ -1,55 +1,47 @@
 ## `line_brkr.py` Persistent Behaviors
 ### Resetting Newlines
 
-Regardless of length, `line_brkr.py` will always *replace* any newlines within a Text Displayable's text with whitespace before inserting new     
-newlines. Furthermore, `line_brkr.py` will trim any extra *unescaped* whitespace *wherever it exists* [because](https://www.renpy.org/doc/html/text.html#escape-characters) "Ren'Py script text collapses adjacent whitespace into a single space character," so any 
+Regardless of length, `line_brkr.py` will always *replace* any newlines within a Text Displayable's text with whitespace before inserting new    newlines. Furthermore, `line_brkr.py` will trim any extra *unescaped* whitespace *wherever it exists* [because](https://www.renpy.org/doc/html/text.html#escape-characters) "Ren'Py script text collapses adjacent whitespace into a single space character," so any 
 *unescaped* whitespace will be removed from the text since it is redundant.
 
-    For example, entering this command:
-
-    ```
-    python line_brkr.py -r script.rpy -w newscript.rpy
-    ```
-
-    Will run `line_brkr.py` in its default mode (since no optional flags are given), so this Text Displayable:
-
-    ```
-    show text "  Lorem ipsum\ndolor     sit \n amet"
-    pause
-    ```
-
-    Will look like this after a *default* run of `line_brkr.py`.
-
-    ```
-    show text "Lorem ipsum dolor sit amet"
-    pause
-    ```
-
-    Note the absence of any newline characters (\n) and trimming of all whitespace. 
+For example, entering this command: 
+```
+python line_brkr.py -r script.rpy -w newscript.rpy
+```
+Will run `line_brkr.py` in its default mode (since no optional flags are given), so this Text Displayable:
+```
+show text "  Lorem ipsum\ndolor     sit \n amet"
+pause
+```
+Will look like this after a *default* run of `line_brkr.py`.
+```
+show text "Lorem ipsum dolor sit amet"
+pause
+```
+Note the absence of any newline characters (\n) and trimming of all whitespace. 
 
 ### Greedy Word Splitting
 
 `line_brkr.py` will greedily keep your words within your Text Displayable text together if and only if the length of the word doesn't exceed the max length of the text before inserting a line break. In the case that a word exceeds the max text length, it will split the word by newlines as little as possible. 
-
-    For example, entering this command:
-    ```
-    python line_brkr.py -r script.rpy -w newscript.rpy -t 2
-    ```
-    Will run `line_brkr.py` with a max text length of `2` character before inserting a newline. So Text Displayable:
-    ```
-    show text "Lorem ipsum dolor sit amet"
-    pause
-    ```
-    Will look like this after *this* run of `line_brkr.py`:
-    ```
-    show text "Lo\nre\nm\nip\nsu\nm\ndo\nlo\nr\nsi\nt\nam\net"
-    pause
-    ```
-    Consequently, doing a *default* run of `line_brkr.py` will turn that Text Displayable into this:
-    ```
-    show text "Lo re m ip su m do lo r si t am et"
-    pause
-    ```
+For example, entering this command: 
+```
+python line_brkr.py -r script.rpy -w newscript.rpy -t 2
+```
+Will run `line_brkr.py` with a max text length of `2` character before inserting a newline. So Text Displayable:
+```
+show text "Lorem ipsum dolor sit amet"
+pause
+```
+Will look like this after *this* run of `line_brkr.py`:
+```
+show text "Lo\nre\nm\nip\nsu\nm\ndo\nlo\nr\nsi\nt\nam\net"
+pause
+```
+Consequently, doing a *default* run of `line_brkr.py` will turn that Text Displayable into this:
+```
+show text "Lo re m ip su m do lo r si t am et"
+pause
+```
 
 To avoid this behavior, I recommend setting the [text length](https://github.com/dkillinger/renpy-line-brkr/wiki/Optional-Flags/_edit#-t-or---text-length) to nothing less than `25` characters, but sometimes your Text Displayable may contain words longer than the max length so consider yourself warned.
 
