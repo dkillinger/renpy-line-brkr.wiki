@@ -80,7 +80,7 @@ There are two types of values you can pass into `line_brkr.py` with the `-t` fla
 ### `-d` or `--data-length`
 *"set max length of interpolated data (in characters)"*
 
-The `-d` or `--data-length` flag requires one argument; a floating-point/decimal number. Ren'Py allows developers to [Interpolate Data](https://www.renpy.org/doc/html/text.html#interpolating-data) within their text. Because this data can have varying lengths, it is the responsibility of the user of `line_brkr.py` to specify what that length is. Thus, the `-d` or `--data-length` is used to define that length for `line_brkr.py`. To use this flag properly, the argument provided must be a floating-point number (-1.0 -> ∞) else `line_brkr.py` will raise an `Exception`.
+The `-d` or `--data-length` flag requires one argument; a floating-point number. Ren'Py allows developers to [Interpolate Data](https://www.renpy.org/doc/html/text.html#interpolating-data) within their text. Because this data can have varying lengths, it is the responsibility of the user of `line_brkr.py` to specify what that length is. Thus, the `-d` or `--data-length` is used to define that length for `line_brkr.py`. To use this flag properly, the argument provided must be a floating-point number (-1.0 -> ∞) else `line_brkr.py` will raise an `Exception`.
 
 There are three types of values you can pass into `line_brkr.py` with the `-d` flag:
 
@@ -158,7 +158,7 @@ There are three types of values you can pass into `line_brkr.py` with the `-d` f
 ### `-i` or `--image-length`
 *"set max length of in text images (in characters)"*
 
-The `-i` or `--image-length` flag requires one argument; a floating-point/decimal number. Of the many Ren'Py [Text Tags](https://www.renpy.org/doc/html/text.html#styling-and-text-tags), the [image tag](https://www.renpy.org/doc/html/text.html#text-tag-image) stand out because it grants the developers the ability to insert a custom image into their text. While this "image should be the height of a single line of text" its width is left undefined. Because this image can have varying widths, it is the responsibility of the user of `line_brkr.py` to specify what that width is. Thus, the `-i` or `--image-length` is used to define that image length for `line_brkr.py`. To use this flag properly, the argument provided must be a floating-point number (-1.0 -> ∞) else `line_brkr.py` will raise an `Exception`.
+The `-i` or `--image-length` flag requires one argument; a floating-point number. Of the many Ren'Py [Text Tags](https://www.renpy.org/doc/html/text.html#styling-and-text-tags), the [image tag](https://www.renpy.org/doc/html/text.html#text-tag-image) stands out because it grants the developers the ability to insert a custom image into their text. While this "image should be the height of a single line of text" its width is left undefined. Because this image can have varying widths, it is the responsibility of the user of `line_brkr.py` to specify what that width is. Thus, the `-i` or `--image-length` is used to define that image length for `line_brkr.py`. To use this flag properly, the argument provided must be a floating-point number (-1.0 -> ∞) else `line_brkr.py` will raise an `Exception`.
 
 * `-1`: passing in `-1` with the `-i` flag tells `line_brkr.py` that all Text Displayable image tags have the same length as the max text length. In other words, every image tag that `line_brkr.py` handles will be isolated on its own line.
 
@@ -224,7 +224,32 @@ The `-i` or `--image-length` flag requires one argument; a floating-point/decima
     ```
     python line_brkr.py -r script.rpy -w newscript.rpy -t 25 -i -1
     ```
+### `-s` or `--space-length`
+*"set max length of space characters (in pixels)"*
 
+The `-s` or `--space-length` flag requires one argument; a number. Of the many Ren'Py [Text Tags](https://www.renpy.org/doc/html/text.html#styling-and-text-tags), the [space tag](https://www.renpy.org/doc/html/text.html#text-tag-space) stands out because it grants the developers the ability to insert whitespace into their text without the need for many [escaped space characters](https://www.renpy.org/doc/html/text.html#escape-characters) ('\ '). However, unlike escaped spaces, the space tag renders white space in *pixels* not characters. Given how varied the sizes of space characters can be, it is the responsibility of the user of `line_brkr.py` to specify what that character *to* pixel ratio is. Thus, the `-s` or `--space-length` is used to define how many pixels constitutes a single space character. In other words, `space tag value / space length value = # of space characters`. For example, a space tag `{space=50}` with a `--space-length` of `10` holds `5` characters worth of whitespace (`50 / 10 = 5`). 
+To use this flag properly, the argument provided must be a floating-point number (-1.0 -> ∞) else `line_brkr.py` will raise an `Exception`.
+
+There are two types of values you can pass into `line_brkr.py` with the `-s` flag:
+    
+* `0` (DEFAULT VALUE): passing in 0 with the `-s` flag tells `line_brkr.py` that the Text Displayable space tag has no character to pixel ratio. This means that any space tag will be left as is.
+
+* `n` (where `n` > `0`): passing in `n` with the `-s` flag tells `line_brkr.py` that a single whitespace character is `n` pixels long.
+
+    For example, entering this command:
+    ```
+    python line_brkr.py -r script.rpy -w newscript.rpy -t 10 -s 10
+    ```
+    Tells `line_brkr.py` to begin breaking lines when the line exceeds `10` characters, and that single character of whitespace is `10` pixels wide. Therefore, this Text Displayable:
+    ```
+    show text "Lorem ipsum {space=200} dolor sit amet"
+    pause
+    ```
+    Will become this after the program is done running:
+    ```
+    show text "Lorem\nipsum {space=60}\n{space=100}\n{space=40} dolor\nsit amet"
+    pause
+    ```
 <br>
 
 ## File Line Flags
