@@ -2,7 +2,7 @@
 ### Resetting Newlines
 
 Regardless of length, `line_brkr.py` will always *replace* any newlines within a Text Displayable's text with whitespace before inserting new    newlines. Furthermore, `line_brkr.py` will trim any extra *unescaped* whitespace *wherever it exists* [because](https://www.renpy.org/doc/html/text.html#escape-characters) "Ren'Py script text collapses adjacent whitespace into a single space character," so any 
-*unescaped* whitespace will be removed from the text since it is redundant.
+*unescaped* whitespace will be removed from the text since they are redundant.
 
 For example, entering this command: 
 ```
