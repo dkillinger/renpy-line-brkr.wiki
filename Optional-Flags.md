@@ -15,7 +15,7 @@ pause
 ```
 Will look like this after a *default* run of `line_brkr.py`.
 ```
-show text "Lorem ipsum dolor \ sit amet"
+show text "Lorem ipsum dolor \  sit amet"
 pause
 ```
 *Note the absence of any newline characters (\n) and trimming of all whitespace.*
