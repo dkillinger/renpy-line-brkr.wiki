@@ -97,3 +97,5 @@ Their special treatments are as follows. The `{alt}`, `{rt}`, and `{art}` tags a
 ### Handling Ruby Text
 
 Ren'Py allows developers to use [Ruby Text](https://www.renpy.org/doc/html/text.html#ruby-text). When breaking lines, `line_brkr.py` handles all ruby text (lenticular format or tag format) if and *only* if the length of the *furigana*/top-text does not exceed the length of the text underneath it. Because ruby text format is the responsibility of the developer, `line_brkr.py` does not consider the possibility that the top-text length can exceed the bottom-text when calculating line length. Thus, it is the responsibility of the user to manage this possibility should it arise.
+
+Now that you've read all that, it's time to learn about the [Required Flags](https://github.com/dkillinger/renpy-line-brkr/wiki/Required-Flags) and the all the [Optional Flags](https://github.com/dkillinger/renpy-line-brkr/wiki/Optional-Flags) you can use with `line_brkr.py`.
