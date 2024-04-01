@@ -1,6 +1,5 @@
 Welcome to the renpy-line-brkr wiki! A command-line program which adds newline characters to your Text Displayables in your Ren'Py files.
 
-## Introduction
 As said on [Ren'Py's Website](https://www.renpy.org/), "Ren'Py is a visual novel engine – used by thousands of creators from around the world – that helps you use words, images, and sounds to tell interactive stories that run on computers and mobile devices." 
 
 By default, Ren'Py displays any [Say Statement](https://www.renpy.org/doc/html/dialogue.html#say-statement) dialogue at a set position on the screen. For most developers, this default position is perfectly fine, and they can easily tailor this position to their needs if needed.
