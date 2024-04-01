@@ -264,6 +264,64 @@ There are two types of values you can pass into `line_brkr.py` with the `-s` fla
     show text "Lorem\nipsum {space=60}\n{space=100}\n{space=40} dolor\nsit amet"
     pause
     ```
+*Note that `line_brkr.py` will split space tags if it can. Furthermore, this space tag splitting cannot be reset by `line_brkr.py`, so it is the responsibility of the user to manage this behavior if desired.*
+
 <br>
 
 ## File Line Flags
+
+The File Line Flags are used to control which lines `line_brkr.py` will process within the read file specified by the `-r` flag. This helps in the scenario where a user wants `line_brkr.py` to process certain lines of code instead of every possible line it can (the default behavior). There are two flags to chose from, the `-x` or `--exclude-line` flag and the `-n` or `--include-line` flag. 
+
+*You cannot use both flags when running `line_brkr.py` or an `Exception` will be raised.*
+
+### `-x` or `--exclude-line`
+*"if not using --include-line, set line(s) in file you want the program to exclude"*
+
+The `-x` or `--exclude-line` flag requires one argument; text in the format specified by [File Line Argument Format](). By default, `line_brkr.py` will process every possible Text Displayable in whatever read file you specify. However, sometimes a user may desire `line_brkr.py` to not process some lines. In those cases, I recommend using the `-x` flag. Unlike its inverse flag `-n` (or `--include-line`), `-x` tells `line_brkr.py` which lines to exclude when `line_brkr.py` processes the desired read file.
+
+### `-n` or `--include-line`
+*"if not using --exclude-line, set line(s) in file you want the program to include"*
+
+The `-n` or `--include-line` flag requires one argument; text in the format specified by [File Line Argument Format](). By default, `line_brkr.py` will process every possible Text Displayable in whatever read file you specify. However, sometimes a user may desire `line_brkr.py` to process only some lines, but not all of them. In those cases, I recommend using the `-n` flag. Unlike its inverse flag `-x` (or `--exclude-line`), `-n` tells `line_brkr.py` which lines to include when `line_brkr.py` processes the desired read file.
+
+### File Line Argument Format
+
+To use the exclude flag (`-x` or `--exclude-line`) or include flag (`-n` or `--include-line`), the user must specify what line(s) they want to exclude/include when `line_brkr.py` processes the read file. To do this, the user must provide one of three possible values:
+
+* `n` (where `n` > `0`): passing in `n` with any File Line Flag tells `line_brkr.py` to exclude or include the file line depending on the flag preceding `n`.
+
+    For example, entering this command:
+    ```
+    python line_brkr.py -r script.rpy -w newscript.rpy -x 200
+    ```
+    Tells `line_brkr.py` to exclude line `200` from being processed. Likewise, entering this command:
+    ```
+    python line_brkr.py -r script.rpy -w newscript.rpy -n 200
+    ```
+    Tells `line_brkr.py` to include line `200` in the process.
+
+* `n-m` (where `n` > `0` and `n` < `m`): passing in `n-m` with any File Line Flag tells `line_brkr.py` to exclude or include a range of lines. Therefore, any line greater than `n` and less than `m` will be excluded/included.
+
+    For example, entering this command:
+    ```
+    python line_brkr.py -r script.rpy -w newscript.rpy -x 150-300
+    ```
+    Tells `line_brkr.py` to exclude lines `150` through `300` from being processed. Likewise, entering this command:
+    ```
+    python line_brkr.py -r script.rpy -w newscript.rpy -n 150-300
+    ```
+    Tells `line_brkr.py` to include lines `150` through `300` in the process.
+
+* a comma-delimited *list* of any of the previous values: passing in a list of lines, ranges of lines, or both with any File Line Flag tells `line_brkr.py` to exclude or include all lines or ranges in the process.
+
+    For example, entering this command:
+    ```
+    python line_brkr.py -r script.rpy -w newscript.rpy -x 50,150-300,445
+    ```
+    Tells `line_brkr.py` to exclude line `50`, lines `150` through `300`, and line `445` from being processed. Likewise, entering this command:
+    ```
+    python line_brkr.py -r script.rpy -w newscript.rpy -n 50,150-300,445
+    ```
+    Tells `line_brkr.py` to include line `50`, lines `150` through `300`, and line `445` in the process.
+
+*There cannot be any spaces in the list, every value must be separated by a comma or errors may occur.*
