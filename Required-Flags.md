@@ -1,4 +1,4 @@
-## KNOWLEDGE WARNING
+## Knowledge Warning
 
 This section requires that you understand the concept of *file paths*. If you're unaware of what *file paths* are, consider reading this [article here](https://www.codecademy.com/resources/docs/general/file-paths) to help you learn. Note that the style of any operating system's *file paths* can be different, so make sure you know how your operating system structures its *file paths* as well.
 
