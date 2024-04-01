@@ -277,12 +277,12 @@ The File Line Flags are used to control which lines `line_brkr.py` will process 
 ### `-x` or `--exclude-line`
 *"if not using --include-line, set line(s) in file you want the program to exclude"*
 
-The `-x` or `--exclude-line` flag requires one argument; text in the format specified by [File Line Argument Format](). By default, `line_brkr.py` will process every possible Text Displayable in whatever read file you specify. However, sometimes a user may desire `line_brkr.py` to not process some lines. In those cases, I recommend using the `-x` flag. Unlike its inverse flag `-n` (or `--include-line`), `-x` tells `line_brkr.py` which lines to exclude when `line_brkr.py` processes the desired read file.
+The `-x` or `--exclude-line` flag requires one argument; text in the format specified by [File Line Argument Format](https://github.com/dkillinger/renpy-line-brkr/wiki/Optional-Flags#file-line-argument-format). By default, `line_brkr.py` will process every possible Text Displayable in whatever read file you specify. However, sometimes a user may desire `line_brkr.py` to not process some lines. In those cases, I recommend using the `-x` flag. Unlike its inverse flag `-n` (or `--include-line`), `-x` tells `line_brkr.py` which lines to exclude when `line_brkr.py` processes the desired read file.
 
 ### `-n` or `--include-line`
 *"if not using --exclude-line, set line(s) in file you want the program to include"*
 
-The `-n` or `--include-line` flag requires one argument; text in the format specified by [File Line Argument Format](). By default, `line_brkr.py` will process every possible Text Displayable in whatever read file you specify. However, sometimes a user may desire `line_brkr.py` to process only some lines, but not all of them. In those cases, I recommend using the `-n` flag. Unlike its inverse flag `-x` (or `--exclude-line`), `-n` tells `line_brkr.py` which lines to include when `line_brkr.py` processes the desired read file.
+The `-n` or `--include-line` flag requires one argument; text in the format specified by [File Line Argument Format](https://github.com/dkillinger/renpy-line-brkr/wiki/Optional-Flags#file-line-argument-format). By default, `line_brkr.py` will process every possible Text Displayable in whatever read file you specify. However, sometimes a user may desire `line_brkr.py` to process only some lines, but not all of them. In those cases, I recommend using the `-n` flag. Unlike its inverse flag `-x` (or `--exclude-line`), `-n` tells `line_brkr.py` which lines to include when `line_brkr.py` processes the desired read file.
 
 ### File Line Argument Format
 
